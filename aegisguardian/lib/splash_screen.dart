@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:async';
 import 'main.dart';
 import 'theme.dart';
@@ -78,7 +78,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.ai.withOpacity(0.15),
+                    color: AppColors.ai.withValues(alpha: 0.15),
                     blurRadius: 40,
                     spreadRadius: 20,
                   ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../theme.dart';
 import '../api_service.dart';
 
@@ -232,8 +232,9 @@ class _AssistantTabState extends State<AssistantTab>
                           padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
                           itemCount: _messages.length + (_isTyping ? 1 : 0),
                           itemBuilder: (ctx, i) {
-                            if (i < _messages.length)
+                            if (i < _messages.length) {
                               return _buildBubble(_messages[i]);
+                            }
                             return _buildTypingIndicator();
                           },
                         ),
@@ -250,7 +251,7 @@ class _AssistantTabState extends State<AssistantTab>
               opacity: _overlayAnim,
               child: GestureDetector(
                 onTap: _closeDrawer,
-                child: Container(color: Colors.black.withOpacity(0.55)),
+                child: Container(color: Colors.black.withValues(alpha: 0.55)),
               ),
             ),
             // Slide-in panel
@@ -288,7 +289,7 @@ class _AssistantTabState extends State<AssistantTab>
         width: 42,
         height: 42,
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.07),
+          color: Colors.white.withValues(alpha: 0.07),
           shape: BoxShape.circle,
         ),
         child: Icon(icon, color: Colors.white, size: 20),
@@ -317,11 +318,11 @@ class _AssistantTabState extends State<AssistantTab>
                     height: 36,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: AppColors.ai.withOpacity(0.15),
-                      border: Border.all(color: AppColors.ai.withOpacity(0.4)),
+                      color: AppColors.ai.withValues(alpha: 0.15),
+                      border: Border.all(color: AppColors.ai.withValues(alpha: 0.4)),
                       boxShadow: [
                         BoxShadow(
-                          color: AppColors.ai.withOpacity(0.2),
+                          color: AppColors.ai.withValues(alpha: 0.2),
                           blurRadius: 8,
                         ),
                       ],
@@ -364,12 +365,12 @@ class _AssistantTabState extends State<AssistantTab>
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   decoration: BoxDecoration(
-                    color: AppColors.ai.withOpacity(0.1),
+                    color: AppColors.ai.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.ai.withOpacity(0.4)),
+                    border: Border.all(color: AppColors.ai.withValues(alpha: 0.4)),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.ai.withOpacity(0.15),
+                        color: AppColors.ai.withValues(alpha: 0.15),
                         blurRadius: 12,
                       ),
                     ],
@@ -393,7 +394,7 @@ class _AssistantTabState extends State<AssistantTab>
               ),
             ),
 
-            Divider(color: Colors.white.withOpacity(0.06), height: 1),
+            Divider(color: Colors.white.withValues(alpha: 0.06), height: 1),
             const SizedBox(height: 4),
 
             // Section label
@@ -458,7 +459,7 @@ class _AssistantTabState extends State<AssistantTab>
         padding: const EdgeInsets.only(right: 16),
         margin: const EdgeInsets.symmetric(vertical: 3),
         decoration: BoxDecoration(
-          color: Colors.red.withOpacity(0.15),
+          color: Colors.red.withValues(alpha: 0.15),
           borderRadius: BorderRadius.circular(12),
         ),
         child: const Icon(
@@ -476,16 +477,16 @@ class _AssistantTabState extends State<AssistantTab>
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           decoration: BoxDecoration(
             color: isActive
-                ? AppColors.ai.withOpacity(0.1)
-                : Colors.white.withOpacity(0.04),
+                ? AppColors.ai.withValues(alpha: 0.1)
+                : Colors.white.withValues(alpha: 0.04),
             borderRadius: BorderRadius.circular(12),
             border: isActive
-                ? Border.all(color: AppColors.ai.withOpacity(0.35))
+                ? Border.all(color: AppColors.ai.withValues(alpha: 0.35))
                 : null,
             boxShadow: isActive
                 ? [
                     BoxShadow(
-                      color: AppColors.ai.withOpacity(0.1),
+                      color: AppColors.ai.withValues(alpha: 0.1),
                       blurRadius: 8,
                     ),
                   ]
@@ -550,11 +551,11 @@ class _AssistantTabState extends State<AssistantTab>
               height: 28,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.ai.withOpacity(0.15),
-                border: Border.all(color: AppColors.ai.withOpacity(0.4)),
+                color: AppColors.ai.withValues(alpha: 0.15),
+                border: Border.all(color: AppColors.ai.withValues(alpha: 0.4)),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.ai.withOpacity(0.2),
+                    color: AppColors.ai.withValues(alpha: 0.2),
                     blurRadius: 8,
                   ),
                 ],
@@ -581,7 +582,7 @@ class _AssistantTabState extends State<AssistantTab>
                   decoration: BoxDecoration(
                     color: isAi
                         ? const Color(0xFF1C1C1E)
-                        : AppColors.ai.withOpacity(0.2),
+                        : AppColors.ai.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.only(
                       topLeft: const Radius.circular(20),
                       topRight: const Radius.circular(20),
@@ -590,13 +591,13 @@ class _AssistantTabState extends State<AssistantTab>
                     ),
                     border: Border.all(
                       color: isAi
-                          ? AppColors.ai.withOpacity(0.3)
-                          : AppColors.ai.withOpacity(0.5),
+                          ? AppColors.ai.withValues(alpha: 0.3)
+                          : AppColors.ai.withValues(alpha: 0.5),
                       width: 1,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.ai.withOpacity(0.08),
+                        color: AppColors.ai.withValues(alpha: 0.08),
                         blurRadius: 10,
                       ),
                     ],
@@ -625,7 +626,7 @@ class _AssistantTabState extends State<AssistantTab>
               height: 28,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.white.withOpacity(0.1),
+                color: Colors.white.withValues(alpha: 0.1),
               ),
               child: const Icon(
                 Icons.person_rounded,
@@ -650,10 +651,10 @@ class _AssistantTabState extends State<AssistantTab>
             height: 28,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: AppColors.ai.withOpacity(0.15),
-              border: Border.all(color: AppColors.ai.withOpacity(0.4)),
+              color: AppColors.ai.withValues(alpha: 0.15),
+              border: Border.all(color: AppColors.ai.withValues(alpha: 0.4)),
               boxShadow: [
-                BoxShadow(color: AppColors.ai.withOpacity(0.2), blurRadius: 8),
+                BoxShadow(color: AppColors.ai.withValues(alpha: 0.2), blurRadius: 8),
               ],
             ),
             child: const Icon(
@@ -674,19 +675,19 @@ class _AssistantTabState extends State<AssistantTab>
                 bottomLeft: Radius.circular(4),
               ),
               border: Border.all(
-                color: AppColors.ai.withOpacity(0.3),
+                color: AppColors.ai.withValues(alpha: 0.3),
                 width: 1,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.ai.withOpacity(0.08),
+                  color: AppColors.ai.withValues(alpha: 0.08),
                   blurRadius: 10,
                 ),
               ],
             ),
             child: AnimatedBuilder(
               animation: _dotCtrl,
-              builder: (_, __) => Row(
+              builder: (_, _) => Row(
                 mainAxisSize: MainAxisSize.min,
                 children: List.generate(3, (i) {
                   final val = ((_dotCtrl.value + i * 0.33) % 1.0);
@@ -696,7 +697,7 @@ class _AssistantTabState extends State<AssistantTab>
                     height: 7,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: Colors.white.withOpacity(0.3 + 0.7 * val),
+                      color: Colors.white.withValues(alpha: 0.3 + 0.7 * val),
                     ),
                   );
                 }),
@@ -734,10 +735,10 @@ class _AssistantTabState extends State<AssistantTab>
               decoration: BoxDecoration(
                 color: const Color(0xFF1C1C1E),
                 borderRadius: BorderRadius.circular(28),
-                border: Border.all(color: AppColors.ai.withOpacity(0.3)),
+                border: Border.all(color: AppColors.ai.withValues(alpha: 0.3)),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.ai.withOpacity(0.05),
+                    color: AppColors.ai.withValues(alpha: 0.05),
                     blurRadius: 10,
                   ),
                 ],
@@ -752,7 +753,7 @@ class _AssistantTabState extends State<AssistantTab>
                 decoration: InputDecoration(
                   hintText: 'Ask AEGIS Guardian',
                   hintStyle: TextStyle(
-                    color: Colors.white.withOpacity(0.3),
+                    color: Colors.white.withValues(alpha: 0.3),
                     fontSize: 14,
                   ),
                   border: InputBorder.none,
@@ -772,11 +773,11 @@ class _AssistantTabState extends State<AssistantTab>
               height: 40,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.ai.withOpacity(0.2),
-                border: Border.all(color: AppColors.ai.withOpacity(0.5)),
+                color: AppColors.ai.withValues(alpha: 0.2),
+                border: Border.all(color: AppColors.ai.withValues(alpha: 0.5)),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.ai.withOpacity(0.15),
+                    color: AppColors.ai.withValues(alpha: 0.15),
                     blurRadius: 8,
                   ),
                 ],

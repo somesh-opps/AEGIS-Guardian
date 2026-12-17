@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'theme.dart';
 import 'api_service.dart';
 import 'splash_screen.dart';
@@ -304,8 +304,8 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: glowColor.withOpacity(
-                        0.50 * (1 - (_fabPulseAnimation.value - 0.85) / 0.4),
+                      color: glowColor.withValues(
+                        alpha: 0.50 * (1 - (_fabPulseAnimation.value - 0.85) / 0.4),
                       ),
                       width: 2,
                     ),
@@ -321,7 +321,7 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: glowColor.withOpacity(isActive ? 0.60 : 0.35),
+                      color: glowColor.withValues(alpha: isActive ? 0.60 : 0.35),
                       blurRadius: _alertLevel == AlertLevel.danger
                           ? 36
                           : _alertLevel == AlertLevel.warning
@@ -347,7 +347,7 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: glowColor.withOpacity(0.5),
+                      color: glowColor.withValues(alpha: 0.5),
                       blurRadius: 12,
                       spreadRadius: 1,
                     ),
@@ -397,13 +397,13 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
         filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
         child: Container(
           decoration: BoxDecoration(
-            color: Colors.black.withOpacity(0.90),
+            color: Colors.black.withValues(alpha: 0.90),
             border: Border(
-              top: BorderSide(color: AppColors.ai.withOpacity(0.18), width: 1),
+              top: BorderSide(color: AppColors.ai.withValues(alpha: 0.18), width: 1),
             ),
             boxShadow: [
               BoxShadow(
-                color: AppColors.ai.withOpacity(0.07),
+                color: AppColors.ai.withValues(alpha: 0.07),
                 blurRadius: 30,
                 offset: const Offset(0, -4),
               ),
@@ -463,17 +463,17 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
                         gradient: LinearGradient(
                           colors: item.isSos
                               ? [
-                                  AppColors.critical.withOpacity(0.22),
-                                  AppColors.critical.withOpacity(0.08),
+                                  AppColors.critical.withValues(alpha: 0.22),
+                                  AppColors.critical.withValues(alpha: 0.08),
                                 ]
                               : [
-                                  AppColors.ai.withOpacity(0.22),
-                                  AppColors.ai.withOpacity(0.08),
+                                  AppColors.ai.withValues(alpha: 0.22),
+                                  AppColors.ai.withValues(alpha: 0.08),
                                 ],
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: activeColor.withOpacity(0.40),
+                            color: activeColor.withValues(alpha: 0.40),
                             blurRadius: 12,
                             spreadRadius: 1,
                           ),
@@ -511,7 +511,7 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
                   boxShadow: isSelected
                       ? [
                           BoxShadow(
-                            color: activeColor.withOpacity(0.7),
+                            color: activeColor.withValues(alpha: 0.7),
                             blurRadius: 6,
                             spreadRadius: 1,
                           ),

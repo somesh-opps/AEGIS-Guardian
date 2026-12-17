@@ -1,2 +1,48 @@
+# Python environments and generated files
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/aegis_backend/config.py
+/aegis_vision/config.py
+!config.py.example
+*.pt
+*.onnx
+
+# Node.js and Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Flutter
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+/aegisguardian/android/local.properties
+/aegisguardian/android/.gradle/
+/aegisguardian/ios/Pods/
+*.jks
+*.keystore
+
+# Hardware build artifacts
+/Hardware/.pio/
+/Hardware/.vscode/
+*.bin
+*.elf
+*.hex
+
+# Environment files and credentials
 .env
-aegis_backend/config.py
+.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+
+# OS metadata
+.DS_Store
+desktop.ini
+Thumbs.db

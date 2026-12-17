@@ -1,5 +1,5 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../theme.dart';
 import '../api_service.dart';
 import '../tts_service.dart';
@@ -188,8 +188,8 @@ class _LiveUpdateTabState extends State<LiveUpdateTab>
               height: 40,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.ai.withOpacity(0.12),
-                border: Border.all(color: AppColors.ai.withOpacity(0.3)),
+                color: AppColors.ai.withValues(alpha: 0.12),
+                border: Border.all(color: AppColors.ai.withValues(alpha: 0.3)),
               ),
               child: const Icon(Icons.refresh_rounded,
                   color: AppColors.ai, size: 20),
@@ -233,11 +233,11 @@ class _LiveUpdateTabState extends State<LiveUpdateTab>
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(18),
-          color: color.withOpacity(0.08),
-          border: Border.all(color: color.withOpacity(0.3)),
+          color: color.withValues(alpha: 0.08),
+          border: Border.all(color: color.withValues(alpha: 0.3)),
           boxShadow: [
             BoxShadow(
-              color: color.withOpacity(0.08),
+              color: color.withValues(alpha: 0.08),
               blurRadius: 16,
             ),
           ],
@@ -249,7 +249,7 @@ class _LiveUpdateTabState extends State<LiveUpdateTab>
               height: 44,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: color.withOpacity(0.14),
+                color: color.withValues(alpha: 0.14),
               ),
               child: Icon(icon, color: color, size: 22),
             ),
@@ -272,7 +272,7 @@ class _LiveUpdateTabState extends State<LiveUpdateTab>
                     subtitle,
                     style: TextStyle(
                       fontSize: 11,
-                      color: alertNode != null ? color.withOpacity(0.9) : Colors.white38,
+                      color: alertNode != null ? color.withValues(alpha: 0.9) : Colors.white38,
                       fontWeight: alertNode != null ? FontWeight.w600 : FontWeight.normal,
                     ),
                   ),
@@ -341,10 +341,10 @@ class _LiveUpdateTabState extends State<LiveUpdateTab>
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: statusColor.withOpacity(0.22), width: 1),
+        border: Border.all(color: statusColor.withValues(alpha: 0.22), width: 1),
         boxShadow: [
           BoxShadow(
-            color: statusColor.withOpacity(0.06),
+            color: statusColor.withValues(alpha: 0.06),
             blurRadius: 16,
             offset: const Offset(0, 4),
           ),
@@ -362,7 +362,7 @@ class _LiveUpdateTabState extends State<LiveUpdateTab>
                   width: 38,
                   height: 38,
                   decoration: BoxDecoration(
-                    color: statusColor.withOpacity(0.14),
+                    color: statusColor.withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(Icons.sensors_rounded,
@@ -400,7 +400,7 @@ class _LiveUpdateTabState extends State<LiveUpdateTab>
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 3),
                       decoration: BoxDecoration(
-                        color: statusColor.withOpacity(0.14),
+                        color: statusColor.withValues(alpha: 0.14),
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
@@ -425,7 +425,7 @@ class _LiveUpdateTabState extends State<LiveUpdateTab>
             ),
           ),
 
-          Divider(height: 1, color: Colors.white.withOpacity(0.06)),
+          Divider(height: 1, color: Colors.white.withValues(alpha: 0.06)),
 
           // ── Sensor Readings Grid ──
           Padding(
@@ -505,9 +505,9 @@ class _LiveUpdateTabState extends State<LiveUpdateTab>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: chipColor.withOpacity(0.08),
+        color: chipColor.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: chipColor.withOpacity(0.2), width: 1),
+        border: Border.all(color: chipColor.withValues(alpha: 0.2), width: 1),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

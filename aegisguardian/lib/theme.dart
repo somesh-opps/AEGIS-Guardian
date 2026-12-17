@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppColors {
   // Background & Surface
@@ -28,12 +28,10 @@ class AppTheme {
         primary: AppColors.ai,
         secondary: AppColors.safe,
         surface: AppColors.card,
-        background: AppColors.background,
         error: AppColors.critical,
         onPrimary: AppColors.textPrimary,
         onSecondary: AppColors.textPrimary,
         onSurface: AppColors.textPrimary,
-        onBackground: AppColors.textPrimary,
         onError: AppColors.textPrimary,
       ),
 

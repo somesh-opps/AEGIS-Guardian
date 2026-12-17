@@ -1,5 +1,5 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../theme.dart';
 import '../api_service.dart';
 
@@ -156,14 +156,14 @@ class _HomeTabState extends State<HomeTab> with TickerProviderStateMixin {
                   shape: BoxShape.circle,
                   gradient: LinearGradient(
                     colors: [
-                      AppColors.ai.withOpacity(0.3),
-                      AppColors.ai.withOpacity(0.08),
+                      AppColors.ai.withValues(alpha: 0.3),
+                      AppColors.ai.withValues(alpha: 0.08),
                     ],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
                   border: Border.all(
-                    color: AppColors.ai.withOpacity(0.35),
+                    color: AppColors.ai.withValues(alpha: 0.35),
                     width: 1,
                   ),
                 ),
@@ -199,7 +199,7 @@ class _HomeTabState extends State<HomeTab> with TickerProviderStateMixin {
     final overallStatus = _hasWarning ? 'WARNING' : 'ALL CLEAR';
     final statusColor = _hasWarning ? AppColors.warning : AppColors.safe;
     final subtitle = _hasWarning
-        ? '${_activeIncidents} active incident${_activeIncidents != 1 ? 's' : ''} detected'
+        ? '$_activeIncidents active incident${_activeIncidents != 1 ? 's' : ''} detected'
         : 'All systems operating normally';
 
     return Container(
@@ -215,12 +215,12 @@ class _HomeTabState extends State<HomeTab> with TickerProviderStateMixin {
               : [const Color(0xFF0D2B1F), const Color(0xFF0B1A14)],
         ),
         border: Border.all(
-          color: statusColor.withOpacity(0.28),
+          color: statusColor.withValues(alpha: 0.28),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: statusColor.withOpacity(0.10),
+            color: statusColor.withValues(alpha: 0.10),
             blurRadius: 24,
             offset: const Offset(0, 8),
           ),
@@ -249,7 +249,7 @@ class _HomeTabState extends State<HomeTab> with TickerProviderStateMixin {
                     children: [
                       AnimatedBuilder(
                         animation: _pulseAnim,
-                        builder: (_, __) => Container(
+                        builder: (_, _) => Container(
                           width: 10,
                           height: 10,
                           decoration: BoxDecoration(
@@ -257,8 +257,8 @@ class _HomeTabState extends State<HomeTab> with TickerProviderStateMixin {
                             color: statusColor,
                             boxShadow: [
                               BoxShadow(
-                                color: statusColor.withOpacity(
-                                  _pulseAnim.value * 0.8,
+                                color: statusColor.withValues(
+                                  alpha: _pulseAnim.value * 0.8,
                                 ),
                                 blurRadius: 10,
                                 spreadRadius: 3,
@@ -325,7 +325,7 @@ class _HomeTabState extends State<HomeTab> with TickerProviderStateMixin {
       height: 68,
       child: AnimatedBuilder(
         animation: _scanlineAnim,
-        builder: (_, __) {
+        builder: (_, _) {
           return CustomPaint(
             painter: _RadarPainter(_scanlineAnim.value, color),
           );
@@ -460,10 +460,10 @@ class _HomeTabState extends State<HomeTab> with TickerProviderStateMixin {
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: data.color.withOpacity(0.18), width: 1),
+        border: Border.all(color: data.color.withValues(alpha: 0.18), width: 1),
         boxShadow: [
           BoxShadow(
-            color: data.color.withOpacity(0.08),
+            color: data.color.withValues(alpha: 0.08),
             blurRadius: 16,
             offset: const Offset(0, 4),
           ),
@@ -479,7 +479,7 @@ class _HomeTabState extends State<HomeTab> with TickerProviderStateMixin {
               Container(
                 padding: const EdgeInsets.all(6),
                 decoration: BoxDecoration(
-                  color: data.color.withOpacity(0.12),
+                  color: data.color.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(data.icon, color: data.color, size: 16),
@@ -487,7 +487,7 @@ class _HomeTabState extends State<HomeTab> with TickerProviderStateMixin {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
                 decoration: BoxDecoration(
-                  color: data.color.withOpacity(0.10),
+                  color: data.color.withValues(alpha: 0.10),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
@@ -572,7 +572,7 @@ class _HomeTabState extends State<HomeTab> with TickerProviderStateMixin {
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withOpacity(0.2), width: 1),
+        border: Border.all(color: color.withValues(alpha: 0.2), width: 1),
       ),
       child: Row(
         children: [
@@ -580,7 +580,7 @@ class _HomeTabState extends State<HomeTab> with TickerProviderStateMixin {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.12),
+              color: color.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(icon, color: color, size: 18),
@@ -606,7 +606,7 @@ class _HomeTabState extends State<HomeTab> with TickerProviderStateMixin {
                   style: TextStyle(
                     fontSize: 10,
                     color: activeIncident != null
-                        ? AppColors.critical.withOpacity(0.8)
+                        ? AppColors.critical.withValues(alpha: 0.8)
                         : Colors.white38,
                   ),
                 ),
@@ -619,7 +619,7 @@ class _HomeTabState extends State<HomeTab> with TickerProviderStateMixin {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.12),
+                  color: color.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
@@ -664,7 +664,7 @@ class _HomeTabState extends State<HomeTab> with TickerProviderStateMixin {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
-                  color: AppColors.critical.withOpacity(0.12),
+                  color: AppColors.critical.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
@@ -686,7 +686,7 @@ class _HomeTabState extends State<HomeTab> with TickerProviderStateMixin {
             decoration: BoxDecoration(
               color: AppColors.card,
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: Colors.white.withOpacity(0.06)),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
             ),
             child: const Center(
               child: Text(
@@ -700,7 +700,7 @@ class _HomeTabState extends State<HomeTab> with TickerProviderStateMixin {
             decoration: BoxDecoration(
               color: AppColors.card,
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: Colors.white.withOpacity(0.06)),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
             ),
             child: Column(
               children: List.generate(_incidents.length, (i) {
@@ -743,7 +743,7 @@ class _HomeTabState extends State<HomeTab> with TickerProviderStateMixin {
                             width: 36,
                             height: 36,
                             decoration: BoxDecoration(
-                              color: incColor.withOpacity(0.12),
+                              color: incColor.withValues(alpha: 0.12),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Icon(incIcon, color: incColor, size: 17),
@@ -788,8 +788,8 @@ class _HomeTabState extends State<HomeTab> with TickerProviderStateMixin {
                                     horizontal: 6, vertical: 2),
                                 decoration: BoxDecoration(
                                   color: status == 'ACTIVE'
-                                      ? AppColors.critical.withOpacity(0.12)
-                                      : Colors.white.withOpacity(0.06),
+                                      ? AppColors.critical.withValues(alpha: 0.12)
+                                      : Colors.white.withValues(alpha: 0.06),
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: Text(
@@ -813,7 +813,7 @@ class _HomeTabState extends State<HomeTab> with TickerProviderStateMixin {
                         height: 1,
                         indent: 64,
                         endIndent: 16,
-                        color: Colors.white.withOpacity(0.05),
+                        color: Colors.white.withValues(alpha: 0.05),
                       ),
                   ],
                 );
@@ -847,7 +847,7 @@ class _RadarPainter extends CustomPainter {
     final radius = size.width / 2;
 
     final ringPaint = Paint()
-      ..color = color.withOpacity(0.12)
+      ..color = color.withValues(alpha: 0.12)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1;
 
@@ -856,7 +856,7 @@ class _RadarPainter extends CustomPainter {
     }
 
     final hairPaint = Paint()
-      ..color = color.withOpacity(0.12)
+      ..color = color.withValues(alpha: 0.12)
       ..strokeWidth = 1;
     canvas.drawLine(
         Offset(center.dx, 0), Offset(center.dx, size.height), hairPaint);
@@ -868,7 +868,7 @@ class _RadarPainter extends CustomPainter {
       ..shader = SweepGradient(
         startAngle: sweepAngle - 0.9,
         endAngle: sweepAngle,
-        colors: [Colors.transparent, color.withOpacity(0.55)],
+        colors: [Colors.transparent, color.withValues(alpha: 0.55)],
         transform: GradientRotation(sweepAngle - 0.9),
       ).createShader(Rect.fromCircle(center: center, radius: radius))
       ..style = PaintingStyle.fill;
@@ -876,7 +876,7 @@ class _RadarPainter extends CustomPainter {
     canvas.drawCircle(center, radius * 0.95, sweepPaint);
 
     final linePaint = Paint()
-      ..color = color.withOpacity(0.8)
+      ..color = color.withValues(alpha: 0.8)
       ..strokeWidth = 1.5
       ..strokeCap = StrokeCap.round;
 

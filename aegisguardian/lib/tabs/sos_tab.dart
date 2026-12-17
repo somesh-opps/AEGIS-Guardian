@@ -1,5 +1,5 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import '../theme.dart';
 import '../api_service.dart';
@@ -72,19 +72,19 @@ Map<String, bool> _locationSafe = {
 class _SosTabState extends State<SosTab> with TickerProviderStateMixin {
   bool _sosActive = false;
   int _holdProgress = 0; // 0–100
-  bool _holding = false;
+  final bool _holding = false;
 
   // Location picker state
   String? _selectedFloor;
   String? _selectedLocation;
 
-  List<String> _floors = [
+  final List<String> _floors = [
     'Building A - Ground Floor',
     'Building A - First Floor',
     'Building B - Ground Floor',
     'Building B - First Floor',
   ];
-  Map<String, String> _floorPrefixes = {
+  final Map<String, String> _floorPrefixes = {
     'Building A - Ground Floor': 'A-GF: ',
     'Building A - First Floor': 'A-1F: ',
     'Building B - Ground Floor': 'B-GF: ',
@@ -169,7 +169,7 @@ class _SosTabState extends State<SosTab> with TickerProviderStateMixin {
           color: _sosActive
               ? Color.lerp(
                   AppColors.background,
-                  AppColors.critical.withOpacity(0.08),
+                  AppColors.critical.withValues(alpha: 0.08),
                   _flashAnim.value,
                 )
               : AppColors.background,
@@ -238,11 +238,11 @@ class _SosTabState extends State<SosTab> with TickerProviderStateMixin {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
             color: (_sosActive ? AppColors.critical : AppColors.safe)
-                .withOpacity(0.12),
+                .withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
               color: (_sosActive ? AppColors.critical : AppColors.safe)
-                  .withOpacity(0.35),
+                  .withValues(alpha: 0.35),
               width: 1,
             ),
           ),
@@ -251,7 +251,7 @@ class _SosTabState extends State<SosTab> with TickerProviderStateMixin {
             children: [
               AnimatedBuilder(
                 animation: _pulseAnim,
-                builder: (_, __) => Transform.scale(
+                builder: (_, _) => Transform.scale(
                   scale: _pulseAnim.value,
                   child: Container(
                     width: 7,
@@ -263,7 +263,7 @@ class _SosTabState extends State<SosTab> with TickerProviderStateMixin {
                         BoxShadow(
                           color:
                               (_sosActive ? AppColors.critical : AppColors.safe)
-                                  .withOpacity(0.7),
+                                  .withValues(alpha: 0.7),
                           blurRadius: 6,
                         ),
                       ],
@@ -296,7 +296,7 @@ class _SosTabState extends State<SosTab> with TickerProviderStateMixin {
         height: 260,
         child: AnimatedBuilder(
           animation: Listenable.merge([_ringAnim, _pulseAnim]),
-          builder: (_, __) {
+          builder: (_, _) {
             return Stack(
               alignment: Alignment.center,
               children: [
@@ -311,7 +311,7 @@ class _SosTabState extends State<SosTab> with TickerProviderStateMixin {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: AppColors.critical.withOpacity(0.6),
+                          color: AppColors.critical.withValues(alpha: 0.6),
                           width: 2,
                         ),
                       ),
@@ -329,7 +329,7 @@ class _SosTabState extends State<SosTab> with TickerProviderStateMixin {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: AppColors.critical.withOpacity(0.35),
+                          color: AppColors.critical.withValues(alpha: 0.35),
                           width: 1.5,
                         ),
                       ),
@@ -344,8 +344,8 @@ class _SosTabState extends State<SosTab> with TickerProviderStateMixin {
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.critical.withOpacity(
-                          _sosActive ? 0.5 * _pulseAnim.value : 0.20,
+                        color: AppColors.critical.withValues(
+                          alpha: _sosActive ? 0.5 * _pulseAnim.value : 0.20,
                         ),
                         blurRadius: _sosActive ? 48 : 28,
                         spreadRadius: _sosActive ? 12 : 4,
@@ -377,13 +377,13 @@ class _SosTabState extends State<SosTab> with TickerProviderStateMixin {
                           center: const Alignment(-0.3, -0.4),
                         ),
                         border: Border.all(
-                          color: AppColors.critical.withOpacity(0.5),
+                          color: AppColors.critical.withValues(alpha: 0.5),
                           width: 2,
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.critical.withOpacity(
-                              _sosActive ? 0.6 : 0.3,
+                            color: AppColors.critical.withValues(
+                              alpha: _sosActive ? 0.6 : 0.3,
                             ),
                             blurRadius: 20,
                             spreadRadius: 2,
@@ -432,9 +432,9 @@ class _SosTabState extends State<SosTab> with TickerProviderStateMixin {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        color: AppColors.critical.withOpacity(0.08),
+        color: AppColors.critical.withValues(alpha: 0.08),
         border: Border.all(
-          color: AppColors.critical.withOpacity(0.35),
+          color: AppColors.critical.withValues(alpha: 0.35),
           width: 1,
         ),
       ),
@@ -470,7 +470,7 @@ class _SosTabState extends State<SosTab> with TickerProviderStateMixin {
               label: const Text('Cancel Alert'),
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.critical,
-                side: BorderSide(color: AppColors.critical.withOpacity(0.5)),
+                side: BorderSide(color: AppColors.critical.withValues(alpha: 0.5)),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -534,7 +534,7 @@ class _SosTabState extends State<SosTab> with TickerProviderStateMixin {
           decoration: BoxDecoration(
             color: AppColors.card,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: action.color.withOpacity(0.2), width: 1),
+            border: Border.all(color: action.color.withValues(alpha: 0.2), width: 1),
           ),
           child: Column(
             children: [
@@ -542,7 +542,7 @@ class _SosTabState extends State<SosTab> with TickerProviderStateMixin {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: action.color.withOpacity(0.12),
+                  color: action.color.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(action.icon, color: action.color, size: 20),
@@ -595,9 +595,9 @@ class _SosTabState extends State<SosTab> with TickerProviderStateMixin {
             border: Border.all(
               color: hasRoute
                   ? (isSafe == true
-                        ? const Color(0xFF69FF47).withOpacity(0.4)
-                        : AppColors.critical.withOpacity(0.5))
-                  : Colors.white.withOpacity(0.12),
+                        ? const Color(0xFF69FF47).withValues(alpha: 0.4)
+                        : AppColors.critical.withValues(alpha: 0.5))
+                  : Colors.white.withValues(alpha: 0.12),
               width: 1,
             ),
           ),
@@ -717,19 +717,19 @@ class _SosTabState extends State<SosTab> with TickerProviderStateMixin {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(18),
               color: isSafe == true
-                  ? const Color(0xFF69FF47).withOpacity(0.08)
-                  : AppColors.critical.withOpacity(0.10),
+                  ? const Color(0xFF69FF47).withValues(alpha: 0.08)
+                  : AppColors.critical.withValues(alpha: 0.10),
               border: Border.all(
                 color: isSafe == true
-                    ? const Color(0xFF69FF47).withOpacity(0.35)
-                    : AppColors.critical.withOpacity(0.45),
+                    ? const Color(0xFF69FF47).withValues(alpha: 0.35)
+                    : AppColors.critical.withValues(alpha: 0.45),
                 width: 1,
               ),
               boxShadow: [
                 BoxShadow(
                   color: isSafe == true
-                      ? const Color(0xFF69FF47).withOpacity(0.06)
-                      : AppColors.critical.withOpacity(0.08),
+                      ? const Color(0xFF69FF47).withValues(alpha: 0.06)
+                      : AppColors.critical.withValues(alpha: 0.08),
                   blurRadius: 16,
                 ),
               ],
@@ -742,8 +742,8 @@ class _SosTabState extends State<SosTab> with TickerProviderStateMixin {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: isSafe == true
-                        ? const Color(0xFF69FF47).withOpacity(0.14)
-                        : AppColors.critical.withOpacity(0.14),
+                        ? const Color(0xFF69FF47).withValues(alpha: 0.14)
+                        : AppColors.critical.withValues(alpha: 0.14),
                   ),
                   child: Icon(
                     isSafe == true
@@ -805,12 +805,12 @@ class _SosTabState extends State<SosTab> with TickerProviderStateMixin {
                 colors: [const Color(0xFF002A10), const Color(0xFF001A0A)],
               ),
               border: Border.all(
-                color: const Color(0xFF69FF47).withOpacity(0.3),
+                color: const Color(0xFF69FF47).withValues(alpha: 0.3),
                 width: 1,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF69FF47).withOpacity(0.08),
+                  color: const Color(0xFF69FF47).withValues(alpha: 0.08),
                   blurRadius: 20,
                   offset: const Offset(0, 6),
                 ),
@@ -824,7 +824,7 @@ class _SosTabState extends State<SosTab> with TickerProviderStateMixin {
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF69FF47).withOpacity(0.12),
+                        color: const Color(0xFF69FF47).withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: const Icon(
@@ -862,10 +862,10 @@ class _SosTabState extends State<SosTab> with TickerProviderStateMixin {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF69FF47).withOpacity(0.12),
+                        color: const Color(0xFF69FF47).withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                          color: const Color(0xFF69FF47).withOpacity(0.4),
+                          color: const Color(0xFF69FF47).withValues(alpha: 0.4),
                         ),
                       ),
                       child: Text(
@@ -894,13 +894,13 @@ class _SosTabState extends State<SosTab> with TickerProviderStateMixin {
                             height: 32,
                             decoration: BoxDecoration(
                               color: isLast
-                                  ? const Color(0xFF69FF47).withOpacity(0.2)
-                                  : const Color(0xFF69FF47).withOpacity(0.10),
+                                  ? const Color(0xFF69FF47).withValues(alpha: 0.2)
+                                  : const Color(0xFF69FF47).withValues(alpha: 0.10),
                               shape: BoxShape.circle,
                               border: Border.all(
                                 color: const Color(
                                   0xFF69FF47,
-                                ).withOpacity(isLast ? 0.7 : 0.35),
+                                ).withValues(alpha: isLast ? 0.7 : 0.35),
                               ),
                             ),
                             child: Icon(
@@ -914,7 +914,7 @@ class _SosTabState extends State<SosTab> with TickerProviderStateMixin {
                               width: 1,
                               height: 28,
                               margin: const EdgeInsets.symmetric(vertical: 3),
-                              color: const Color(0xFF69FF47).withOpacity(0.2),
+                              color: const Color(0xFF69FF47).withValues(alpha: 0.2),
                             ),
                         ],
                       ),
