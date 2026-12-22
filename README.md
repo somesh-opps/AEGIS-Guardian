@@ -106,15 +106,360 @@ Collects environmental and occupancy data using ESP32 microcontrollers.
   4. Compile and flash to your ESP32 board.
 
 ### 2. AI Brain Backend (`/aegis_backend`)
-The core reasoning engine that processes data and triggers alerts.
-* **Prerequisites:** Python 3.9+, MongoDB instance, Firebase Realtime Database.
-* **Setup:**
-  1. `cd aegis_backend`
-  2. Create a virtual environment: `python -m venv venv` and activate it.
-  3. Install dependencies: `pip install -r requirements.txt`
-  4. Copy configuration: `cp config.py.example config.py`
-  5. Add your MongoDB URI, Gemini API keys, and Firebase details to `config.py`.
-  6. Start the server: `uvicorn main:app --reload`
+
+
+## 🐍 Python Environment Setup
+
+AEGIS uses Python for its AI backend and computer vision services.
+
+To prevent dependency conflicts between projects and ensure reproducible installations, **every Python component must use its own virtual environment**.
+
+### Recommended Python Version
+
+| Requirement | Version |
+|---|---|
+| Python | 3.12.x (recommended for the backend dependencies) |
+| Package manager | pip |
+| Virtual environment | Python `venv` |
+| Environment directory | `.venv` |
+
+**Important compatibility note:**
+
+The backend currently pins Pydantic 2.7.4, which depends on Pydantic Core 2.18.4. Its older native build dependencies can fail with Python 3.13 or 3.14.
+
+For this version of the backend, use Python 3.12.x to avoid compatibility issues.
+
+### General Rules
+
+- Install Python itself on your operating system, not inside a virtual environment.
+- Create a separate `.venv` inside each Python project.
+- Install project dependencies only after activating that project's virtual environment.
+- Never upload `.venv`, `venv`, or API credentials to GitHub.
+- Activate the environment again whenever you open a new terminal.
+
+---
+
+## 2. AI Brain Backend (`/aegis_backend`)
+
+The core AEGIS reasoning engine built using FastAPI. It processes sensor data, communicates with AI models, manages incidents and broadcasts emergency alerts.
+
+### Prerequisites
+
+- Python 3.12.x
+- pip
+- MongoDB instance or MongoDB Atlas
+- Firebase Realtime Database credentials
+- Gemini API key
+
+### A. Ubuntu / Linux Installation
+
+**Step 1: Install Python 3.12**
+
+Check whether Python 3.12 is installed:
+
+```bash
+python3.12 --version
+```
+
+If it is unavailable, install `uv` outside any virtual environment:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Reopen the terminal and install Python 3.12:
+
+```bash
+uv python install 3.12
+```
+
+**Step 2: Navigate to the backend directory**
+
+```bash
+cd aegis_backend
+```
+
+**Step 3: Create a virtual environment**
+
+```bash
+python3.12 -m venv .venv
+```
+
+If you installed Python using `uv` and do not have a system-level `python3.12` command, use:
+
+```bash
+uv venv --python 3.12 .venv
+```
+
+**Step 4: Activate the environment**
+
+```bash
+source .venv/bin/activate
+```
+
+Your terminal should now display `(.venv)`.
+
+**Step 5: Upgrade pip and install dependencies**
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+Alternatively, when using `uv`:
+
+```bash
+uv pip install -r requirements.txt
+```
+
+**Step 6: Verify the installation**
+
+```bash
+python --version
+```
+
+Expected: Python 3.12.x.
+
+```bash
+python -c "import fastapi, pydantic, motor; print('AEGIS dependencies installed successfully!')"
+```
+
+### B. macOS Installation
+
+**Step 1: Install Python 3.12**
+
+Using Homebrew:
+
+```bash
+brew install python@3.12
+```
+
+Verify:
+
+```bash
+python3.12 --version
+```
+
+**Step 2: Navigate to the backend directory**
+
+```bash
+cd aegis_backend
+```
+
+**Step 3: Create a virtual environment**
+
+```bash
+python3.12 -m venv .venv
+```
+
+**Step 4: Activate the environment**
+
+```bash
+source .venv/bin/activate
+```
+
+**Step 5: Install dependencies**
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+**Step 6: Verify**
+
+```bash
+python --version
+```
+
+```bash
+python -c "import fastapi, pydantic, motor; print('AEGIS dependencies installed successfully!')"
+```
+
+### C. Windows Installation
+
+These instructions work with Windows PowerShell.
+
+**Step 1: Install Python 3.12**
+
+Download Python 3.12 from:
+
+https://www.python.org/downloads/
+
+During installation:
+
+- Enable the Python Launcher.
+- Enable Add Python to PATH.
+- Complete the installation.
+
+Verify:
+
+```powershell
+py -3.12 --version
+```
+
+**Step 2: Navigate to the backend directory**
+
+```powershell
+cd aegis_backend
+```
+
+**Step 3: Create a virtual environment**
+
+```powershell
+py -3.12 -m venv .venv
+```
+
+**Step 4: Activate the environment**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+If PowerShell blocks activation scripts, temporarily allow them in the current terminal session:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+Then activate again:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Alternatively, using Windows Command Prompt:
+
+```cmd
+.venv\Scripts\activate.bat
+```
+
+**Step 5: Install dependencies**
+
+```powershell
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+**Step 6: Verify**
+
+```powershell
+python --version
+```
+
+```powershell
+python -c "import fastapi, pydantic, motor; print('AEGIS dependencies installed successfully!')"
+```
+
+---
+
+### 3. Configure Environment Variables
+
+After installing dependencies, configure the backend credentials.
+
+From the `aegis_backend` directory:
+
+```bash
+cp config.py.example config.py
+```
+
+On Windows PowerShell:
+
+```powershell
+Copy-Item config.py.example config.py
+```
+
+Configure the required values:
+
+- MongoDB connection URI.
+- Gemini API key.
+- Firebase project credentials.
+- Other required application settings.
+
+**Security warning:** Never commit `config.py`, `.env`, private keys, or Firebase service account credentials to GitHub.
+
+### 4. Start the Backend
+
+Make sure the virtual environment is active.
+
+Run:
+
+```bash
+python -m uvicorn main:app --reload
+```
+
+The backend should become available at:
+
+```text
+http://127.0.0.1:8000
+```
+
+FastAPI interactive API documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### 5. Working With the Project Later
+
+Whenever you reopen the project or start a new terminal, activate the existing environment again.
+
+**Ubuntu / macOS:**
+
+```bash
+cd aegis_backend
+source .venv/bin/activate
+```
+
+**Windows PowerShell:**
+
+```powershell
+cd aegis_backend
+.\.venv\Scripts\Activate.ps1
+```
+
+After activation, start the backend:
+
+```bash
+python -m uvicorn main:app --reload
+```
+
+When finished working, deactivate the environment:
+
+```bash
+deactivate
+```
+
+### 6. Recreating the Environment
+
+If the virtual environment becomes corrupted, you can safely delete and recreate it. Your source code and configuration files will remain untouched.
+
+**Ubuntu / macOS:**
+
+```bash
+deactivate
+rm -rf .venv
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+**Windows PowerShell:**
+
+```powershell
+deactivate
+Remove-Item -Recurse -Force .venv
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+For a fresh environment, always reinstall packages from `requirements.txt`.
+
+---
+
+**Note:** If installation fails, check the Python version first, make sure the correct virtual environment is active, and inspect the dependency error before changing package versions.
+
+
 
 ### 3. Computer Vision (`/aegis_vision`)
 Tracks spatial events using YOLO.
