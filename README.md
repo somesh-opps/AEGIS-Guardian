@@ -6,102 +6,73 @@
   **AI-Assisted Campus Emergency Monitoring & Response**
 
   [![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi)](https://fastapi.tiangolo.com/)
+  [![Flask](https://img.shields.io/badge/Flask-222222?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
   [![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev/)
   [![Next.js](https://img.shields.io/badge/Next.js-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
   [![ESP32](https://img.shields.io/badge/ESP32-C++-E7352C?style=for-the-badge)](https://www.espressif.com/)
   [![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
   [![Firebase](https://img.shields.io/badge/Firebase-039BE5?style=for-the-badge&logo=firebase)](https://firebase.google.com/)
+
 </div>
 
 ## What is AEGIS?
 
-**AEGIS Mission Control** is a multi-building campus safety prototype that brings together ESP32 sensor nodes, computer vision, AI-assisted incident analysis, a web command dashboard, and a Flutter mobile app.
+**AEGIS Mission Control** is a campus safety prototype that combines ESP32 sensor readings, camera-based occupancy estimates and AI-assisted incident summaries. Security teams can review conditions by building in the Next.js dashboard and the Flutter Guardian app.
 
-It is designed to help campus security teams understand an incident sooner and share clear, building-wide safety advisories with students, staff, and visitors.
-
-## The problem
-
-Safety information is often spread across separate alarms, cameras, and monitoring systems. During an incident, responders may have to piece together information from several places before they can understand what is happening.
-
-AEGIS brings these sources into one workflow so that sensor events and visual context can be correlated, reviewed, and shared through a common operational picture.
-
-## What it does
-
-- **Collects building data:** ESP32 nodes provide environmental and occupancy-related readings such as temperature, gas, flame, motion, and distance, depending on the connected hardware.
-- **Tracks people:** AEGIS Vision uses YOLO-based person detection and line-crossing logic to estimate entrance and exit movement.
-- **Correlates events:** The FastAPI backend validates incoming data, combines related signals, and builds incident records.
-- **Uses AI for decision support:** Gemini and the configured local-model integration can help summarize incident context, assess reported evidence, and draft operator-facing guidance.
-- **Shares alerts:** The web dashboard and Flutter app are designed to present the same building-level incident information and public advisories.
-- **Keeps an incident record:** MongoDB and the configured Firebase integration support persistence and synchronization across the system.
+[Ubuntu/Linux setup](./SETUP.md) · [Flask backend setup](./SETUP.md#2-flask-backend) · [Daily startup](./SETUP.md#9-daily-startup)
 
 ## Why it is needed
 
-A single sensor reading does not always explain an incident. A temperature increase, a gas reading, or unusual movement may need more context before an operator can decide what to do.
+A gas alarm tells an operator that a sensor has triggered. To respond, the operator also needs to know which room is affected, what nearby sensors report and how many people may be inside. AEGIS brings those details together so operators can assess an incident without switching between separate systems.
 
-AEGIS is intended to reduce that information gap by combining multiple inputs and presenting a clearer incident view, including its location, supporting signals, status, and recommended next steps.
+## What it does
 
-## What is novel about our approach?
+- ESP32 nodes send readings such as temperature, gas, flame and motion to Firebase Realtime Database.
+- AEGIS Vision estimates occupancy from camera input or generates simulated counts for testing.
+- FastAPI combines readings, records incidents in MongoDB and can use Gemini or a local model to draft advisories for human review. It also exposes a WebSocket alert stream.
+- Flask reads the stored data and serves campus summaries, sensor readings, reports and chat to the web and mobile clients.
 
-AEGIS does not claim that ESP32, YOLO, sensor fusion, or generative AI are new individually. Its project-level contribution is the way these capabilities are connected into one campus response workflow:
+## What is novel about the approach?
 
-1. **Multi-source context:** environmental readings and occupancy-related visual events can be considered together rather than viewed as isolated alerts.
-2. **Central incident reasoning:** a backend validation and fusion layer prepares structured evidence before AI-assisted analysis and summaries are produced.
-3. **Building-wide communication:** the same incident advisory can be shared with operators through Mission Control and with occupants through the Guardian app, without requiring individual location tracking.
-4. **Multi-building design:** buildings and floors are represented as identifiable parts of one system, allowing the prototype to demonstrate a response that can scale beyond a single room.
-
-The novelty is in this integrated workflow and its demonstrable coordination—not in claiming a new detection algorithm.
+AEGIS links sensor evidence and occupancy estimates to the same building and incident. For example, an operator can review a temperature spike alongside a flame reading and a headcount, then share the resulting advisory across both interfaces. The prototype uses building-level counts without requiring individual location tracking.
 
 ## System architecture
 
 ```mermaid
-graph TD
-    subgraph Edge[Edge layer]
-        ESP[ESP32 sensor nodes]
-        VISION[AEGIS Vision: camera and YOLO person tracking]
-    end
-
-    subgraph Core[Core services]
-        FB[(Firebase RTDB)]
-        API[FastAPI backend]
-        AI[Gemini / configured local model]
-        DB[(MongoDB)]
-    end
-
-    subgraph Clients[User interfaces]
-        WEB[Next.js Mission Control]
-        APP[Flutter AEGIS Guardian]
-    end
-
-    ESP --> FB
-    FB --> API
-    VISION --> API
-    API <--> AI
-    API --> DB
-    API -->|Live updates| WEB
-    API -->|Incident advisories| APP
+flowchart TD
+    ESP["ESP32 sensor nodes"] --> FB[("Firebase RTDB")]
+    FB -->|Sensor readings| FAST["FastAPI · port 8000"]
+    VISION["AEGIS Vision"] -->|Occupancy counts| FAST
+    FAST <-->|Incident analysis| AI["Gemini or Ollama"]
+    FAST -->|Readings and incidents| DB[("MongoDB · aegis_db")]
+    DB -->|Stored campus data| FLASK["Flask · port 5000"]
+    FLASK <-->|Chat| CHAT["Gemini or Groq"]
+    FLASK -->|HTTP API| WEB["Next.js dashboard"]
+    FLASK -->|HTTP API| APP["Flutter Guardian"]
 ```
+
+**Both backends are needed for the full live system.** FastAPI processes incoming data. Flask serves the API used by the current clients. The services share data through MongoDB, so you can test Flask against stored records with FastAPI stopped.
 
 ## Repository layout
 
 | Component | Directory | Purpose |
 |---|---|---|
 | ESP32 hardware | `Hardware/` | Sensor-node firmware |
-| AI backend | `aegis_backend/` | FastAPI, event validation, sensor fusion, AI, storage and WebSockets |
-| Computer vision | `aegis_vision/` | YOLO-based person detection, tracking and occupancy events |
-| Web dashboard | `website/` | Central operator interface |
-| Mobile app | `aegisguardian/` | Building-wide alerts and safety information |
+| AI backend | [`aegis_backend/`](./SETUP.md#3-fastapi-backend) | FastAPI, sensor fusion, incident analysis and WebSockets |
+| Client API | [`backend/`](./SETUP.md#2-flask-backend) | Flask endpoints for the dashboard and Guardian app |
+| Computer vision | `aegis_vision/` | Camera tracking and simulated occupancy |
+| Web dashboard | `website/` | Next.js operator interface |
+| Mobile app | `aegisguardian/` | Flutter campus alerts and advisories |
 
 ## Current scope and safety note
 
-The supplied YOLOv8 Nano COCO model is configured for person detection (`class 0`). It supports occupancy-related tracking; it does **not** by itself detect fire or smoke. Those capabilities require an appropriate model or other validated detection source.
+The default Vision entry point uses OpenCV for real cameras. The separate YOLOv8 Nano test selects people (COCO class 0). It does not detect fire or smoke.
 
-AEGIS is a prototype and decision-support system. AI-generated assessments must be checked by responsible personnel. It is not a replacement for certified fire alarms, statutory emergency procedures, or professional emergency services. Do not use prototype-generated routes or instructions as the sole basis for a real evacuation.
+AEGIS is a prototype. Responsible personnel must review AI-generated assessments. Continue to follow certified alarms, approved emergency procedures and instructions from professional responders.
 
 ## Setup
 
-The project setup instructions are maintained separately to keep this overview short.
-
-➡️ **[Read the Ubuntu/Linux Setup Guide](SETUP.md)**
+Follow the [Ubuntu/Linux setup guide](./SETUP.md) to configure the three Python environments and connect the clients. **Use a disposable MongoDB deployment for development.** The current FastAPI startup code clears incident history, sensor readings and occupancy data.
 
 ## License
 
