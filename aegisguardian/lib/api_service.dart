@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 
 class ApiService {
   // Backend server LAN IP — update this if your machine's IP changes.
-  static const String _lanIp = '10.12.53.180';
+  static const String _lanIp = '127.0.0.1';
 
   static String get baseUrl {
     if (kIsWeb) return 'http://127.0.0.1:5000';
