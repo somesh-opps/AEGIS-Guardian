@@ -101,7 +101,7 @@ AEGIS is a prototype and decision-support system. AI-generated assessments must 
 
 The project setup instructions are maintained separately to keep this overview short.
 
-➡️ **[Read the Ubuntu/Linux Setup Guide](SETUP_UBUNTU.md)**
+➡️ **[Read the Ubuntu/Linux Setup Guide](SETUP.md)**
 
 ## License
 
