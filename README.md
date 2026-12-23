@@ -17,9 +17,9 @@
 
 ## What is AEGIS?
 
-**AEGIS Mission Control** is a campus safety prototype that combines ESP32 sensor readings, camera-based occupancy estimates and AI-assisted incident summaries. Security teams can review conditions by building in the Next.js dashboard and the Flutter Guardian app.
+**AEGIS Mission Control** is a campus safety prototype that combines ESP32 sensor readings, camera-based occupancy estimates and AI-assisted incident summaries. Security teams can review conditions by building in the Next.js dashboard and the Flutter Guardian app. Developers can run Guardian on Linux or connect an Android phone.
 
-[Ubuntu/Linux setup](./SETUP.md) · [Flask backend setup](./SETUP.md#2-flask-backend) · [Daily startup](./SETUP.md#9-daily-startup)
+[Ubuntu/Linux setup](./SETUP.md) · [Web dashboard](./SETUP.md#6-web-dashboard) · [Guardian on Linux](./SETUP.md#guardian-on-linux) · [Guardian on Android](./SETUP.md#guardian-on-android) · [Daily startup](./SETUP.md#9-daily-startup)
 
 ## Why it is needed
 
@@ -30,7 +30,7 @@ A gas alarm tells an operator that a sensor has triggered. To respond, the opera
 - ESP32 nodes send readings such as temperature, gas, flame and motion to Firebase Realtime Database.
 - AEGIS Vision estimates occupancy from camera input or generates simulated counts for testing.
 - FastAPI combines readings, records incidents in MongoDB and can use Gemini or a local model to draft advisories for human review. It also exposes a WebSocket alert stream.
-- Flask reads the stored data and serves campus summaries, sensor readings, reports and chat to the web and mobile clients.
+- Flask reads the stored data and serves campus summaries, sensor readings, reports and chat to the dashboard and Guardian.
 
 ## What is novel about the approach?
 
@@ -48,7 +48,7 @@ flowchart TD
     DB -->|Stored campus data| FLASK["Flask · port 5000"]
     FLASK <-->|Chat| CHAT["Gemini or Groq"]
     FLASK -->|HTTP API| WEB["Next.js dashboard"]
-    FLASK -->|HTTP API| APP["Flutter Guardian"]
+    FLASK -->|HTTP API| APP["Flutter Guardian (Android / Linux)"]
 ```
 
 **Both backends are needed for the full live system.** FastAPI processes incoming data. Flask serves the API used by the current clients. The services share data through MongoDB, so you can test Flask against stored records with FastAPI stopped.
@@ -61,8 +61,8 @@ flowchart TD
 | AI backend | [`aegis_backend/`](./SETUP.md#3-fastapi-backend) | FastAPI, sensor fusion, incident analysis and WebSockets |
 | Client API | [`backend/`](./SETUP.md#2-flask-backend) | Flask endpoints for the dashboard and Guardian app |
 | Computer vision | `aegis_vision/` | Camera tracking and simulated occupancy |
-| Web dashboard | `website/` | Next.js operator interface |
-| Mobile app | `aegisguardian/` | Flutter campus alerts and advisories |
+| Web dashboard | [`website/`](./SETUP.md#6-web-dashboard) | Next.js operator interface |
+| Guardian App | [`aegisguardian/`](./SETUP.md#7-guardian-app) | Flutter campus alerts and advisories on Linux and Android |
 
 ## Current scope and safety note
 
@@ -72,7 +72,9 @@ AEGIS is a prototype. Responsible personnel must review AI-generated assessments
 
 ## Setup
 
-Follow the [Ubuntu/Linux setup guide](./SETUP.md) to configure the three Python environments and connect the clients. **Use a disposable MongoDB deployment for development.** The current FastAPI startup code clears incident history, sensor readings and occupancy data.
+Follow the [Ubuntu/Linux setup guide](./SETUP.md) for installation and startup commands. To try the interfaces with existing test data, start [Flask](./SETUP.md#2-flask-backend) and open the dashboard or Guardian.
+
+> **Use a disposable MongoDB deployment for live testing.** The current FastAPI startup code clears incident history, sensor readings and occupancy data before it processes new readings.
 
 ## License
 
